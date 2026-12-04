@@ -13,3 +13,14 @@ A lightweight client-side Minecraft mod for copying item names, lore (with full 
   - **Formatting**: Toggle bold/italic/obfuscated/etc. (`ON` / `OFF`)
   - **Chat Feedback**: Toggle copy confirmation messages (`ON` / `OFF`)
 - **No external Fabric API required** — required modules are bundled inside the JAR.
+
+## Downloads
+Ready-to-use JARs are in [`versions/`](versions):
+
+| Minecraft | Fabric | Forge |
+| --- | --- | --- |
+| 1.16.5 | ✅ | ✅ |
+| 1.18.2 | ✅ | ✅ |
+| 1.19.2 | ✅ | ✅ |
+| 1.20 / 1.20.1 / 1.20.4 | ✅ | ✅ |
+| 1.21.8 / 1.21.11 | ✅ | ✅ |
