@@ -51,7 +51,7 @@ public class ItemMetaCopierClient implements ClientModInitializer {
                 "key.itemmetacopier.settings",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_K,
-                "Item Meta Copier"
+                KeyBinding.Category.MISC
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -66,7 +66,9 @@ public class ItemMetaCopierClient implements ClientModInitializer {
                 return;
             }
 
-            ScreenKeyboardEvents.allowKeyPress(screen).register((s, key, scancode, modifiers) -> {
+            ScreenKeyboardEvents.allowKeyPress(screen).register((s, keyInput) -> {
+                int key = keyInput.key();
+                int modifiers = keyInput.modifiers();
                 if (key == GLFW.GLFW_KEY_C && (modifiers & GLFW.GLFW_MOD_CONTROL) != 0) {
                     Slot hovered = getHoveredSlot(handled, client);
                     if (hovered != null && hovered.hasStack()) {
@@ -90,8 +92,10 @@ public class ItemMetaCopierClient implements ClientModInitializer {
                 return true;
             });
 
-            ScreenMouseEvents.allowMouseClick(screen).register((s, mouseX, mouseY, button) -> {
+            ScreenMouseEvents.allowMouseClick(screen).register((s, click) -> {
                 if (!popupOpen) return true;
+                double mouseX = click.x();
+                double mouseY = click.y();
                 int rows = loreMode ? (loreLines.size() + 1) : 4;
                 int boxH = PADDING * 2 + rows * ROW_HEIGHT;
                 int boxW = loreMode ? 200 : BOX_WIDTH;
@@ -233,7 +237,7 @@ public class ItemMetaCopierClient implements ClientModInitializer {
             sendChat(client, Text.literal("Copy item information into ").formatted(Formatting.WHITE)
                     .append(Text.literal(fullPath).setStyle(Style.EMPTY.withColor(0x4E9FFA)
                             .withUnderline(true)
-                            .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_FILE, fullPath)))));
+                            .withClickEvent(new ClickEvent.OpenFile(fullPath)))));
         } catch (Exception e) {
             sendChat(client, Text.literal("Failed to save file: " + e.getMessage()).formatted(Formatting.RED));
         }
