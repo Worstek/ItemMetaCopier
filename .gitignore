@@ -1,6 +1,5 @@
 .gradle/
 build/
-versions/
 run/
 out/
 .idea/
