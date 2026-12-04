@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="itemmetacopier"
+version="${version}"
+displayName="Item Meta Copier"
+description="Copy item name, lore (with RGB), and ID from any inventory or container."
+
+[[mixins]]
+config="itemmetacopier.mixins.json"

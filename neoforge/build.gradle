@@ -1,0 +1,60 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = project.mod_version
+group = 'com.itemmetacopier'
+
+base {
+    archivesName = 'itemmetacopier-neoforge'
+}
+
+repositories {
+    mavenCentral()
+}
+
+def javaVersion = (project.hasProperty('java_version') ? project.java_version : '21') as int
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVersion)
+    }
+}
+
+def compatDir = project.hasProperty('compat') ? project.compat : 'compat-old'
+
+sourceSets.main.java.srcDir "src/${compatDir}"
+
+neoForge {
+    version = project.neoforge_version
+
+    // runs are not needed for producing the artifact
+    runs {}
+    mods {
+        itemmetacopier {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaVersion
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', project.minecraft_version
+    def metaName = project.hasProperty('metadata_file') ? project.metadata_file : 'META-INF/neoforge.mods.toml'
+    filesMatching(['META-INF/neoforge.mods.toml', 'META-INF/mods.toml']) {
+        expand version: project.version, minecraft_version: project.minecraft_version
+    }
+}
+
+def outputName = project.hasProperty('output_name') ? project.output_name : "ItemMetaCopier-neoforge-${project.minecraft_version}.jar"
+
+tasks.named('jar', Jar).configure {
+    archiveFileName = outputName
+}
+

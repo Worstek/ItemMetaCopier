@@ -12,18 +12,29 @@ A lightweight client-side Minecraft mod for copying item names, lore (with full 
   - **RGB Type**: `&#rrggbb`, `§x (Section)`, `&x&r&r&g&g&b&b`, `MiniMessage`
   - **Formatting**: Toggle bold/italic/obfuscated/etc. (`ON` / `OFF`)
   - **Chat Feedback**: Toggle copy confirmation messages (`ON` / `OFF`)
-- **No external Fabric API required** — required modules are bundled inside the JAR.
+- **No external Fabric API required** - required modules are bundled inside the JAR.
 
 ## Downloads
 Ready-to-use JARs are in [`versions/`](versions):
 
-| Minecraft | Fabric | Forge |
-| --- | --- | --- |
-| 1.16.5 | ✅ | ✅ |
-| 1.17.1 | ✅ | ✅ |
-| 1.18.2 | ✅ | ✅ |
-| 1.19.2 | ✅ | ✅ |
-| 1.20 / 1.20.1 / 1.20.4 | ✅ | ✅ |
-| 1.21 / 1.21.4 | ✅ | ✅ |
-| 1.21.8 / 1.21.11 | ✅ | ✅ |
-| 26.1 / 26.2 / 26.3 | ✅ | ✅ |
+Supported loaders: **Fabric**, **Forge**, **NeoForge**.
+
+**Minecraft 1.21.1 is available for all three loaders**, and **NeoForge** builds are provided for Minecraft **1.20.1, 1.20.4, 1.21, 1.21.1, 1.21.4, 1.21.8, 1.21.11, 26.1, 26.2, 26.3** (NeoForge has no versions older than 1.20.1).
+
+| Minecraft | Fabric | Forge | NeoForge |
+| --- | --- | --- | --- |
+| 1.16.5 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.16.5.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.16.5.jar) | - |
+| 1.17.1 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.17.1.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.17.1.jar) | - |
+| 1.18.2 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.18.2.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.18.2.jar) | - |
+| 1.19.2 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.19.2.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.19.2.jar) | - |
+| 1.20 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.20.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.20.jar) | - |
+| 1.20.1 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.20.1.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.20.1.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-1.20.1.jar) |
+| 1.20.4 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.20.4.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.20.4.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-1.20.4.jar) |
+| 1.21 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.21.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.21.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-1.21.jar) |
+| 1.21.1 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.21.1.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.21.1.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-1.21.1.jar) |
+| 1.21.4 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.21.4.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.21.4.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-1.21.4.jar) |
+| 1.21.8 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.21.8.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.21.8.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-1.21.8.jar) |
+| 1.21.11 | [JAR](versions/fabric/ItemMetaCopier-fabric-1.21.11.jar) | [JAR](versions/forge/ItemMetaCopier-forge-1.21.11.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-1.21.11.jar) |
+| 26.1 | [JAR](versions/fabric/ItemMetaCopier-fabric-26.1.jar) | [JAR](versions/forge/ItemMetaCopier-forge-26.1.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-26.1.jar) |
+| 26.2 | [JAR](versions/fabric/ItemMetaCopier-fabric-26.2.jar) | [JAR](versions/forge/ItemMetaCopier-forge-26.2.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-26.2.jar) |
+| 26.3 | [JAR](versions/fabric/ItemMetaCopier-fabric-26.3.jar) | [JAR](versions/forge/ItemMetaCopier-forge-26.3.jar) | [JAR](versions/neoforge/ItemMetaCopier-neoforge-26.3.jar) |
