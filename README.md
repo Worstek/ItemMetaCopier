@@ -19,7 +19,9 @@ Ready-to-use JARs are in [`versions/`](versions):
 
 Supported loaders: **Fabric**, **Forge**, **NeoForge**.
 
-**Minecraft 1.16.5-26.3 is available for all three loaders**, and **NeoForge** builds are provided for Minecraft **1.20.1, 1.20.4, 1.21, 1.21.1, 1.21.4, 1.21.8, 1.21.11, 26.1, 26.2, 26.3**.
+**Minecraft 1.20.1-26.3 is available for all three loaders**.
+**1.16.5-26.3 Version: Fabric & Forge Loaders**
+**1.20.1-26.3 Version: Fabric & Forge & NeoForge Loaders**
 
 | Minecraft | Fabric | Forge | NeoForge |
 | --- | --- | --- | --- |
