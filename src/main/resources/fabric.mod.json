@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "itemmetacopier",
+  "version": "${version}",
+  "name": "Item Meta Copier",
+  "description": "Copy item name, lore (with RGB), and ID from any inventory or container.",
+  "authors": ["ItemMetaCopier"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.itemmetacopier.ItemMetaCopierClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.20",
+    "java": ">=17"
+  }
+}
