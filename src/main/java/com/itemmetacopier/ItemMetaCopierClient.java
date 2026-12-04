@@ -11,10 +11,9 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.LoreComponent;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.nbt.NbtElement;
-import net.minecraft.nbt.NbtList;
 import net.minecraft.registry.Registries;
 import net.minecraft.screen.GenericContainerScreenHandler;
 import net.minecraft.screen.slot.Slot;
@@ -72,15 +71,8 @@ public class ItemMetaCopierClient implements ClientModInitializer {
                     Slot hovered = getHoveredSlot(handled, client);
                     if (hovered != null && hovered.hasStack()) {
                         targetStack = hovered.getStack().copy();
-                        loreLines = new ArrayList<>();
-                        NbtCompound display = targetStack.getSubNbt("display");
-                        if (display != null && display.contains("Lore", NbtElement.LIST_TYPE)) {
-                            NbtList list = display.getList("Lore", NbtElement.STRING_TYPE);
-                            for (int i = 0; i < list.size(); i++) {
-                                Text t = Text.Serializer.fromJson(list.getString(i));
-                                if (t != null) loreLines.add(t);
-                            }
-                        }
+                        LoreComponent lore = targetStack.get(DataComponentTypes.LORE);
+                        loreLines = lore != null ? new ArrayList<>(lore.lines()) : new ArrayList<>();
                         loreMode = false;
                         popupOpen = true;
 
